@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焙の手帖 — 烘焙食譜與作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --washi:#f7f4ef;--washi-dark:#ede9e2;--washi-deep:#e2ddd5;
+  --ink:#2c2520;--ink-light:#5a5048;--ink-muted:#9a9088;
+  --sakura:#d4889a;--sakura-light:#ebbfc9;--sakura-pale:#f5e8ec;
+  --matcha:#7a9e7e;--matcha-light:#b8d4ba;--matcha-pale:#eef4ee;
+  --kincha:#c8a96e;--kincha-light:#e8d4a8;--kincha-pale:#faf5eb;
+  --sumi:#3d3530;--border:rgba(90,80,72,0.15);--border-med:rgba(90,80,72,0.25);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--washi);color:var(--ink);font-weight:300;line-height:1.8;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size:400px 400px;opacity:0.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:0 5vw;height:60px;background:rgba(247,244,239,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Shippori Mincho',serif;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:0.15em;display:flex;align-items:center;gap:0.5rem}
+.nav-logo::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sakura)}
+.nav-search{display:flex;align-items:center;background:var(--washi-dark);border:1px solid var(--border);border-radius:20px;padding:0.3rem 0.9rem;gap:0.5rem}
+.nav-search input{border:none;background:none;outline:none;font-family:'Noto Sans TC',sans-serif;font-size:0.78rem;color:var(--ink);width:140px}
+.nav-search input::placeholder{color:var(--ink-muted);font-size:0.75rem}
+.search-icon{width:14px;height:14px;stroke:var(--ink-muted);fill:none;stroke-width:2;stroke-linecap:round}
+
+/* ── HERO ── */
+.hero{position:relative;padding:120px 5vw 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-deco{position:absolute;pointer-events:none}
+.deco-c1{top:10%;right:8%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(212,136,154,0.12) 0%,transparent 70%)}
+.deco-c2{bottom:15%;left:3%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(122,158,126,0.1) 0%,transparent 70%)}
+.deco-stroke{position:absolute;top:0;right:0;width:50%;height:100%;opacity:0.06}
+.hero-inner{position:relative;z-index:1;max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.68rem;letter-spacing:0.3em;color:var(--sakura);margin-bottom:1.5rem;padding:0.3rem 0.8rem;border:1px solid var(--sakura-light);border-radius:2px}
+.hero-title{font-family:'Shippori Mincho',serif;font-size:clamp(2.5rem,6vw,5rem);font-weight:500;line-height:1.2;color:var(--ink);letter-spacing:0.05em;margin-bottom:0.5rem}
+.hero-title em{font-style:normal;color:var(--sakura);position:relative}
+.hero-title em::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--sakura-light),transparent);border-radius:2px}
+.hero-subtitle{font-size:clamp(0.9rem,1.5vw,1.05rem);color:var(--ink-light);margin-bottom:3rem;font-weight:300;letter-spacing:0.05em}
+.hero-stats{display:flex;gap:2.5rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero-stat{text-align:center}
+.hero-stat-num{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:500;color:var(--kincha);line-height:1;display:block}
+.hero-stat-label{font-size:0.65rem;letter-spacing:0.2em;color:var(--ink-muted);margin-top:0.25rem}
+
+/* ── FILTER ── */
+.filter-section{position:sticky;top:60px;z-index:150;background:rgba(247,244,239,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 5vw}
+.filter-inner{display:flex;overflow-x:auto;scrollbar-width:none;padding:0.8rem 0}
+.filter-inner::-webkit-scrollbar{display:none}
+.filter-btn{white-space:nowrap;font-family:'Noto Sans TC',sans-serif;font-size:0.72rem;font-weight:300;letter-spacing:0.1em;color:var(--ink-muted);background:none;border:none;cursor:pointer;padding:0.45rem 1.1rem;border-radius:20px;transition:all 0.25s}
+.filter-btn:hover{color:var(--ink)}
+.filter-btn.active{color:white;background:var(--ink)}
+
+/* ── MAIN GRID ── */
+main{position:relative;z-index:1;padding:4rem 5vw 6rem;max-width:1400px;margin:0 auto}
+.section-header{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.5rem}
+.section-title{font-family:'Shippori Mincho',serif;font-size:1.4rem;font-weight:500;color:var(--ink);letter-spacing:0.08em}
+.section-count{font-size:0.7rem;color:var(--ink-muted);letter-spacing:0.15em}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem 1.2rem}
+
+/* ── RECIPE CARD ── */
+.recipe-card{background:white;border:1px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:transform 0.3s ease,box-shadow 0.3s ease;position:relative;animation:fadeUp 0.6s ease forwards;opacity:0}
+.recipe-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(44,37,32,0.08)}
+.card-cover{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--washi-dark)}
+.card-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease}
+.recipe-card:hover .card-cover img{transform:scale(1.04)}
+.card-photo-pill{position:absolute;bottom:0.6rem;right:0.6rem;background:rgba(44,37,32,0.58);color:white;font-size:0.6rem;letter-spacing:0.08em;padding:0.18rem 0.55rem;border-radius:10px;display:flex;align-items:center;gap:0.3rem;backdrop-filter:blur(4px)}
+.card-badge{position:absolute;top:0.7rem;left:0.7rem;font-size:0.58rem;letter-spacing:0.2em;padding:0.2rem 0.6rem;border-radius:2px;font-weight:400;z-index:2}
+.badge-sakura{background:var(--sakura-pale);color:var(--sakura)}
+.badge-matcha{background:var(--matcha-pale);color:var(--matcha)}
+.badge-kincha{background:var(--kincha-pale);color:var(--kincha)}
+.badge-sumi{background:#f0ede8;color:var(--ink-light)}
+.card-body{padding:1rem 1.1rem 1.2rem}
+.card-category{font-size:0.6rem;letter-spacing:0.25em;color:var(--ink-muted);margin-bottom:0.4rem;display:flex;align-items:center;gap:0.4rem}
+.cat-dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.card-title{font-family:'Shippori Mincho',serif;font-size:1.02rem;font-weight:500;color:var(--ink);margin-bottom:0.5rem;line-height:1.4;letter-spacing:0.04em}
+.card-desc{font-size:0.72rem;color:var(--ink-muted);line-height:1.7;margin-bottom:0.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;justify-content:space-between;align-items:center;padding-top:0.8rem;border-top:1px solid var(--border)}
+.card-time{font-size:0.65rem;color:var(--ink-muted);letter-spacing:0.05em;display:flex;align-items:center;gap:0.3rem}
+.card-difficulty{display:flex;gap:2px}
+.diff-dot{width:5px;height:5px;border-radius:50%;background:var(--washi-deep)}
+.diff-dot.filled{background:var(--kincha)}
+
+/* ── EMPTY ── */
+.empty-state{text-align:center;padding:5rem 0;display:none}
+.empty-state.show{display:block}
+.empty-icon{font-size:3rem;margin-bottom:1rem;opacity:0.3}
+.empty-text{font-family:'Shippori Mincho',serif;font-size:1rem;color:var(--ink-muted);letter-spacing:0.1em}
+
+/* ══════════════════════════
+   MODAL
+══════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(44,37,32,0.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--washi);border-radius:6px;max-width:800px;width:100%;max-height:92vh;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:thin;scrollbar-color:var(--border-med) transparent}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border-med);border-radius:2px}
+
+.modal-close-btn{position:fixed;top:1.8rem;right:1.8rem;width:36px;height:36px;border-radius:50%;background:rgba(247,244,239,0.95);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--ink);z-index:10;line-height:1;box-shadow:0 2px 12px rgba(0,0,0,0.1)}
+.modal-close-btn:hover{background:white}
+
+/* ── 照片輪播 ── */
+.photo-carousel{background:#18140f}
+
+/* 主圖區 */
+.photo-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#18140f}
+.photo-track{display:flex;height:100%;transition:transform 0.42s cubic-bezier(0.25,0.46,0.45,0.94);will-change:transform}
+.photo-slide{flex:0 0 100%;height:100%;overflow:hidden}
+.photo-slide img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+
+/* 佔位 placeholder */
+.photo-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+/* 左右箭頭 */
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(247,244,239,0.82);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:all 0.2s}
+.car-arrow:hover{background:white;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+.car-arrow svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.car-arrow.left{left:1rem}
+.car-arrow.right{right:1rem}
+.car-arrow.hide{opacity:0;pointer-events:none}
+
+/* 計數浮層 */
+.car-counter{position:absolute;bottom:0.9rem;left:50%;transform:translateX(-50%);background:rgba(26,20,15,0.55);color:rgba(255,255,255,0.9);font-size:0.62rem;letter-spacing:0.15em;padding:0.22rem 0.75rem;border-radius:10px;backdrop-filter:blur(4px)}
+
+/* 縮圖列 */
+.thumb-row{display:flex;gap:5px;padding:8px 12px;background:rgba(26,20,15,0.08);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--border);min-height:60px;align-items:center}
+.thumb-row::-webkit-scrollbar{display:none}
+.thumb-item{width:64px;height:48px;border-radius:3px;overflow:hidden;cursor:pointer;flex-shrink:0;border:2px solid transparent;transition:border-color 0.2s,opacity 0.2s;opacity:0.55}
+.thumb-item.on{border-color:var(--sakura);opacity:1}
+.thumb-item:hover{opacity:0.85}
+.thumb-item img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-empty-hint{font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.05em;padding:0 0.5rem}
+
+/* 上傳工具列 */
+.upload-row{display:flex;align-items:center;gap:0.7rem;padding:0.6rem 1rem;border-bottom:1px solid var(--border);background:var(--washi);flex-wrap:wrap}
+.upload-hint{font-size:0.67rem;color:var(--ink-muted);letter-spacing:0.03em;flex:1;min-width:120px}
+.upload-count{font-size:0.62rem;color:var(--ink-muted)}
+.btn-del{font-family:'Noto Sans TC',sans-serif;font-size:0.65rem;color:var(--ink-muted);background:none;border:1px solid var(--border);border-radius:2px;padding:0.25rem 0.6rem;cursor:pointer;transition:all 0.2s}
+.btn-del:hover{color:#c0392b;border-color:#f5c6c6;background:#fdf5f5}
+.btn-add{font-family:'Noto Sans TC',sans-serif;font-size:0.68rem;letter-spacing:0.08em;color:var(--ink-light);background:white;border:1px solid var(--border-med);border-radius:2px;padding:0.3rem 0.9rem;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.btn-add:hover{background:var(--sakura-pale);border-color:var(--sakura-light);color:var(--sakura)}
+
+/* ── Modal 本文 ── */
+.modal-body{padding:2rem 2.5rem 3rem}
+.modal-cat{font-size:0.62rem;letter-spacing:0.25em;color:var(--ink-muted);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.modal-title{font-family:'Shippori Mincho',serif;font-size:1.8rem;font-weight:500;color:var(--ink);margin-bottom:0.8rem;line-height:1.3;letter-spacing:0.04em}
+.modal-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.modal-meta-item{font-size:0.72rem;color:var(--ink-light)}
+.modal-desc{font-size:0.85rem;color:var(--ink-light);line-height:1.9;margin-bottom:2rem}
+.modal-sec{font-family:'Shippori Mincho',serif;font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;letter-spacing:0.06em}
+.modal-sec::before{content:'';width:3px;height:1em;background:var(--sakura);border-radius:2px}
+.ing-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.4rem 1.5rem;margin-bottom:2rem}
+.ing-row{font-size:0.78rem;color:var(--ink-light);display:flex;justify-content:space-between;padding:0.35rem 0;border-bottom:1px dashed var(--border)}
+.ing-row span:last-child{color:var(--ink-muted);font-size:0.72rem}
+.steps-list{list-style:none}
+.step-item{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:flex-start}
+.step-num{font-family:'Shippori Mincho',serif;font-size:1.2rem;font-weight:500;color:var(--sakura-light);min-width:1.5rem;line-height:1;padding-top:0.2rem}
+.step-text{font-size:0.8rem;color:var(--ink-light);line-height:1.8}
+
+/* ── LIGHTBOX ── */
+.lightbox{display:none;position:fixed;inset:0;z-index:500;background:rgba(15,11,9,0.96);align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lb-img{max-width:90vw;max-height:88vh;object-fit:contain;display:block;border-radius:2px;user-select:none}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);cursor:pointer;color:white;font-size:1.3rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.lb-close:hover{background:rgba(255,255,255,0.18)}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.lb-arrow:hover{background:rgba(255,255,255,0.18)}
+.lb-arrow svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lb-arrow.left{left:1.5rem}
+.lb-arrow.right{right:1.5rem}
+.lb-arrow.hide{display:none}
+.lb-counter{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.4);font-size:0.7rem;letter-spacing:0.2em}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:1;background:var(--sumi);padding:3rem 5vw;text-align:center;color:rgba(255,255,255,0.3);font-size:0.7rem;letter-spacing:0.2em}
+.footer-logo{font-family:'Shippori Mincho',serif;font-size:1.3rem;color:rgba(255,255,255,0.6);margin-bottom:0.5rem;letter-spacing:0.2em}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-inner>*{opacity:0;animation:fadeUp 0.8s ease forwards}
+.hero-badge{animation-delay:0.1s}.hero-title{animation-delay:0.25s}.hero-subtitle{animation-delay:0.4s}.hero-stats{animation-delay:0.55s}
+
+@media(max-width:600px){
+  .ing-grid{grid-template-columns:1fr}
+  .modal-body{padding:1.5rem}
+  .modal-title{font-size:1.4rem}
+  .lb-arrow.left{left:0.5rem}.lb-arrow.right{right:0.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">焙の手帖</a>
+  <div class="nav-search">
+    <svg class="search-icon" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/></svg>
+    <input type="text" id="searchInput" placeholder="搜尋食譜…" oninput="filterRecipes()">
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-deco deco-c1"></div>
+  <div class="hero-deco deco-c2"></div>
+  <svg class="hero-deco deco-stroke" viewBox="0 0 500 800" fill="none">
+    <path d="M400 50 Q450 200 380 350 Q310 500 420 650 Q480 750 460 800" stroke="#2c2520" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="380" cy="160" r="4" fill="#d4889a"/>
+    <circle cx="410" cy="320" r="3" fill="#7a9e7e"/>
+    <circle cx="395" cy="500" r="5" fill="#c8a96e"/>
+  </svg>
+  <div class="hero-inner">
+    <span class="hero-badge">✦ 手作烘焙食譜與作品集</span>
+    <h1 class="hero-title">用麵粉與時間<br>寫下<em>每一道</em>溫柔</h1>
+    <p class="hero-subtitle">西式甜點 · 歐式麵包 · 台式麵包 · 中式麵食 · 中式糕點</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" id="totalCount">12</span><div class="hero-stat-label">食譜收錄</div></div>
+      <div class="hero-stat"><span class="hero-stat-num">6</span><div class="hero-stat-label">分類系列</div></div>
+      <div class="hero-stat"><span class="hero-stat-num">♡</span><div class="hero-stat-label">手作日記</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-section">
+  <div class="filter-inner">
+    <button class="filter-btn active" onclick="setFilter('全部',this)">全部</button>
+    <button class="filter-btn" onclick="setFilter('西式甜點',this)">🌸 西式甜點</button>
+    <button class="filter-btn" onclick="setFilter('歐式麵包',this)">🌾 歐式麵包</button>
+    <button class="filter-btn" onclick="setFilter('台式麵包',this)">🍞 台式麵包</button>
+    <button class="filter-btn" onclick="setFilter('中式麵食',this)">🥢 中式麵食</button>
+    <button class="filter-btn" onclick="setFilter('中式糕點',this)">🏮 中式糕點</button>
+    <button class="filter-btn" onclick="setFilter('其他',this)">✦ 其他</button>
+  </div>
+</div>
+
+<main>
+  <div class="section-header">
+    <span class="section-title" id="sectionTitle">全部食譜</span>
+    <span class="section-count" id="sectionCount">共 12 道</span>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+  <div class="empty-state" id="emptyState"><div class="empty-icon">🌸</div><div class="empty-text">找不到符合的食譜</div></div>
+</main>
+
+<footer><div class="footer-logo">焙の手帖</div><p>手作的溫度，記錄每一次烘焙的感動</p></footer>
+
+<!-- ══ MODAL ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="onOverlayClick(event)">
+<div class="modal" id="modal">
+
+  <!-- 照片輪播 -->
+  <div class="photo-carousel">
+    <!-- 主圖 -->
+    <div class="photo-stage" id="photoStage">
+      <div class="photo-track" id="photoTrack"></div>
+      <button class="car-arrow left hide" id="carPrev" onclick="carMove(-1)">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="car-arrow right hide" id="carNext" onclick="carMove(1)">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="car-counter" id="carCounter" style="display:none"></div>
+    </div>
+
+    <!-- 縮圖列 -->
+    <div class="thumb-row" id="thumbRow"></div>
+
+    <!-- 上傳列 -->
+    <div class="upload-row">
+      <span class="upload-hint" id="uploadHint">上傳成品照片（最多 6 張），點擊大圖可全螢幕檢視</span>
+      <span class="upload-count" id="uploadCount"></span>
+      <button class="btn-del" id="btnDel" onclick="delPhoto()" style="display:none">✕ 刪除此張</button>
+      <button class="btn-add" id="btnAdd" onclick="document.getElementById('fileIn').click()">＋ 新增照片</button>
+      <input type="file" id="fileIn" accept="image/*" multiple style="display:none" onchange="onFileChange(event)">
+    </div>
+  </div>
+
+  <button class="modal-close-btn" onclick="closeModal()">×</button>
+
+  <div class="modal-body">
+    <div class="modal-cat" id="mCat"></div>
+    <h2 class="modal-title" id="mTitle"></h2>
+    <div class="modal-meta" id="mMeta"></div>
+    <p class="modal-desc" id="mDesc"></p>
+    <h3 class="modal-sec">食材用量</h3>
+    <div class="ing-grid" id="mIng"></div>
+    <h3 class="modal-sec">製作步驟</h3>
+    <ol class="steps-list" id="mSteps"></ol>
+  </div>
+</div>
+</div>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox" id="lightbox" onclick="onLbClick(event)">
+  <button class="lb-close" onclick="closeLb()">×</button>
+  <button class="lb-arrow left hide" id="lbPrev" onclick="lbMove(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-arrow right hide" id="lbNext" onclick="lbMove(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<script>
+/* ─── CATEGORIES ─── */
+const CATS={
+  '西式甜點':{dot:'#d4889a',pale:'var(--sakura-pale)',badge:'sakura'},
+  '歐式麵包':{dot:'#7a9e7e',pale:'var(--matcha-pale)',badge:'matcha'},
+  '台式麵包':{dot:'#c8a96e',pale:'var(--kincha-pale)',badge:'matcha'},
+  '中式麵食':{dot:'#a09880',pale:'#f2ede8',badge:'sumi'},
+  '中式糕點':{dot:'#c4876a',pale:'#f8ede5',badge:'sumi'},
+  '其他':{dot:'#9a9088',pale:'var(--washi-dark)',badge:'sumi'},
+};
+
+/* ─── RECIPE DATA ─── */
+const recipes=[
+  {id:1,category:'西式甜點',title:'巴斯克乳酪蛋糕',en:'Basque Burnt Cheesecake',time:'60 分鐘',difficulty:2,servings:'6 吋 1 個',desc:'表面焦香微苦，內芯柔滑如奶油，這是一個不需要技巧就能烤出靈魂的蛋糕。每次切開的瞬間都像是開盲盒。',ingredients:[{n:'奶油乳酪',a:'450g'},{n:'細砂糖',a:'130g'},{n:'全蛋',a:'3 顆'},{n:'鮮奶油',a:'240ml'},{n:'低筋麵粉',a:'20g'},{n:'香草精',a:'1 tsp'}],steps:['奶油乳酪置室溫軟化，以電動攪拌機打至柔滑，分次加入砂糖拌勻。','雞蛋逐顆加入，每加一顆均拌勻後再加下一顆。','加入鮮奶油、香草精，篩入麵粉後輕拌均勻，注意不要過度攪拌。','倒入舖好烘焙紙的 6 吋圓模，220°C 烤約 25~30 分鐘，表面呈深焦色即可。','出爐後室溫放涼，再冷藏至少 4 小時後切片享用。']},
+  {id:2,category:'西式甜點',title:'檸檬塔',en:'Tarte au Citron',time:'90 分鐘',difficulty:3,servings:'8 吋 1 個',desc:'法式塔皮的奶油香氣，搭配酸甜明亮的檸檬凝乳，每一口都是初夏的味道。',ingredients:[{n:'低筋麵粉',a:'200g'},{n:'無鹽奶油',a:'100g'},{n:'糖粉',a:'60g'},{n:'雞蛋',a:'1 顆'},{n:'檸檬汁',a:'150ml'},{n:'檸檬皮屑',a:'2 顆份'},{n:'全蛋（凝乳用）',a:'3 顆'},{n:'砂糖（凝乳用）',a:'150g'}],steps:['奶油切丁置室溫，與糖粉、麵粉混合成砂礫狀，加入蛋液捏成麵團，冷藏 30 分鐘。','塔皮擀至 3mm，入模後冷藏 15 分鐘，鋪重石盲烤 15 分鐘，去重石再烤 10 分鐘。','雞蛋、砂糖、檸檬汁、皮屑一同攪拌，過篩後以小火邊攪邊加熱至 80°C 濃稠。','離火加入冷奶油塊，以手持攪拌棒乳化至光滑，趁熱倒入烤好的塔皮。','冷藏 2 小時定型後，依喜好裝飾鮮奶油或義式蛋白霜。']},
+  {id:3,category:'歐式麵包',title:'天然酵母鄉村麵包',en:'Country Sourdough',time:'18 小時',difficulty:4,servings:'2 個',desc:'養了三個月的老麵種，孕育出這條外脆內韌、帶著迷人酸香的鄉村麵包。割線的瞬間是整個烘焙過程最療癒的時刻。',ingredients:[{n:'高筋麵粉',a:'350g'},{n:'全麥麵粉',a:'50g'},{n:'裸麥粉',a:'50g'},{n:'水',a:'330ml'},{n:'天然酵母種',a:'80g'},{n:'鹽',a:'10g'}],steps:['將酵母種與水混合，加入所有麵粉，大略攪拌後靜置 30 分鐘（自解法）。','加鹽，以折疊手法整合麵團，每隔 30 分鐘進行一次翻折，共 4 次。','室溫發酵至麵團膨脹 50%（約 4~6 小時，依溫度調整）。','整形後放入發酵籃，冷藏低溫慢發 12~16 小時。','烤箱連同鑄鐵鍋預熱至 250°C，麵團割線後入鍋，蓋蓋烤 20 分鐘，去蓋再烤 20 分鐘。']},
+  {id:4,category:'歐式麵包',title:'佛卡夏',en:'Focaccia al Rosmarino',time:'4 小時',difficulty:2,servings:'1 盤',desc:'大量橄欖油浸潤的義式麵包，迷迭香的香氣在烤箱裡蔓延整個廚房。表面的小坑洞是用手指壓出來的，每一個都是愛的印記。',ingredients:[{n:'高筋麵粉',a:'400g'},{n:'水',a:'320ml'},{n:'速發酵母',a:'4g'},{n:'鹽',a:'8g'},{n:'橄欖油',a:'60ml'},{n:'迷迭香',a:'適量'},{n:'粗海鹽',a:'適量'}],steps:['所有材料混合揉成柔軟麵團，加入橄欖油繼續揉至光滑有彈性。','覆蓋保鮮膜，室溫發酵約 2 小時至兩倍大。','倒入抹好橄欖油的烤盤，用手輕壓延展，再靜置 45 分鐘。','用手指戳出均勻的小洞，淋上橄欖油，撒上迷迭香與粗鹽。','220°C 烤 20~25 分鐘至表面金黃，出爐後再淋一點橄欖油。']},
+  {id:5,category:'台式麵包',title:'奶酥麵包',en:'Taiwanese Butter Bread',time:'3 小時',difficulty:2,servings:'8 個',desc:'外皮鬆軟微甜，內餡奶酥綿密香濃，是童年麵包店裡最誠實的溫暖味道。',ingredients:[{n:'高筋麵粉',a:'300g'},{n:'砂糖',a:'40g'},{n:'鹽',a:'4g'},{n:'奶粉',a:'15g'},{n:'速發酵母',a:'5g'},{n:'全蛋',a:'1 顆'},{n:'牛奶',a:'160ml'},{n:'無鹽奶油',a:'30g'},{n:'奶酥（奶油）',a:'60g'},{n:'奶酥（糖粉）',a:'50g'}],steps:['除奶油外，所有主麵團材料揉合至光滑，加入軟化奶油揉至薄膜。','發酵至兩倍大（約 1 小時），分割成 8 份，滾圓後鬆弛 15 分鐘。','製作奶酥：奶油打發，加入糖粉與奶粉拌成餡料，冷藏備用。','麵團擀開，包入奶酥餡，收口捏緊，排入烤盤。','二發 45 分鐘，刷蛋液，180°C 烤 15~18 分鐘至金黃。']},
+  {id:6,category:'台式麵包',title:'蔥花麵包',en:'Green Onion Bread',time:'3 小時',difficulty:2,servings:'8 個',desc:'台灣麵包店靈魂之一。麵團柔軟如雲，蔥花與鹽之花在表面交織出無法抗拒的鹹香。',ingredients:[{n:'高筋麵粉',a:'300g'},{n:'砂糖',a:'30g'},{n:'鹽',a:'4g'},{n:'速發酵母',a:'5g'},{n:'牛奶',a:'180ml'},{n:'無鹽奶油',a:'25g'},{n:'青蔥（切末）',a:'100g'},{n:'美乃滋',a:'30g'},{n:'鹽（蔥花餡）',a:'少許'}],steps:['揉合所有麵團材料至光滑有彈性，基本發酵 1 小時至兩倍大。','青蔥切末，拌入少許美乃滋與鹽，靜置備用。','麵團分 8 份，擀成橢圓，鋪滿蔥花後捲起，整形成橢圓形。','放入烤盤，二發 40 分鐘，表面輕劃三刀，鋪上剩餘蔥花。','180°C 烤 16~18 分鐘，出爐後趁熱刷奶油增香。']},
+  {id:7,category:'中式麵食',title:'手擀刀削麵',en:'Hand-cut Knife Noodles',time:'50 分鐘',difficulty:3,servings:'4 人份',desc:'用手的溫度揉出的麵團，刀削時的聲音是廚房裡最美的節奏。每片麵條厚薄不一，卻是那種不完美才有的真實口感。',ingredients:[{n:'中筋麵粉',a:'400g'},{n:'鹽',a:'4g'},{n:'水',a:'180ml'},{n:'蛋白',a:'1 顆份'}],steps:['麵粉加鹽混合，緩慢加入水與蛋白，揉成光滑硬麵團（比一般麵團稍硬）。','覆蓋保鮮膜靜置 30 分鐘讓麵團充分鬆弛。','將麵團整成長橢圓形，一手持麵團、一手持刀，以斜角向前削出薄片直接入沸水。','麵片浮起後再煮 1~2 分鐘至熟透，撈起搭配牛肉湯頭或炸醬享用。']},
+  {id:8,category:'中式麵食',title:'水晶蝦餃',en:'Crystal Shrimp Dumplings',time:'90 分鐘',difficulty:4,servings:'約 30 個',desc:'澄麵皮薄透如玻璃紙，蝦仁餡料鮮彈爽脆。包折的手法是門學問，但每一個都是值得驕傲的手作品。',ingredients:[{n:'澄麵',a:'150g'},{n:'生粉（太白粉）',a:'50g'},{n:'滾水',a:'220ml'},{n:'豬油',a:'10g'},{n:'蝦仁',a:'300g'},{n:'豬肥肉',a:'50g'},{n:'竹筍',a:'50g'},{n:'鹽、糖、麻油',a:'適量'}],steps:['澄麵與生粉混合，倒入沸水，迅速攪拌成團，趁熱加豬油揉光滑，覆蓋保溫。','蝦仁去腸泥，切粗粒；豬肥肉汆燙切丁；竹筍切末，加調味料拌勻成餡。','麵團分小份，用刀拍成圓片（比擀麵更透薄）。','放入餡料，以傳統褶皮手法包成蝦形，底部壓平。','蒸籠鋪紙，中火蒸 7~8 分鐘，趁熱享用。']},
+  {id:9,category:'中式糕點',title:'綠豆糕',en:'Mung Bean Cakes',time:'3 小時',difficulty:2,servings:'約 24 個',desc:'去殼綠豆慢火炒出的綿密豆沙，不加色素的淡雅鵝黃色，是老式糕餅鋪裡藏著的一份溫柔。',ingredients:[{n:'去殼綠豆',a:'300g'},{n:'細砂糖',a:'80g'},{n:'無鹽奶油',a:'60g'},{n:'糕仔粉',a:'適量'}],steps:['綠豆洗淨浸泡 4 小時，蒸熟後趁熱壓成泥。','豆泥過篩使質地更細，加入砂糖，以中小火翻炒至收乾成團。','加入奶油繼續翻炒至不黏手，離火放涼。','模具內撒少許糕仔粉，填入豆沙，壓緊後倒扣脫模。','冷藏保存，建議兩天內食用完畢風味最佳。']},
+  {id:10,category:'中式糕點',title:'老婆餅',en:'Wife Cake (Sweetheart Cake)',time:'2 小時',difficulty:3,servings:'12 個',desc:'糖冬瓜與糯米粉炒成的甜餡，層疊的中式油酥皮，咬下的瞬間酥脆化渣。每一個老婆餅背後都有一個溫柔的故事。',ingredients:[{n:'中筋麵粉（水油皮）',a:'200g'},{n:'豬油（水油皮）',a:'70g'},{n:'水',a:'80ml'},{n:'低筋麵粉（油酥）',a:'140g'},{n:'豬油（油酥）',a:'70g'},{n:'糖冬瓜',a:'200g'},{n:'糯米粉',a:'60g'},{n:'椰絲',a:'30g'}],steps:['水油皮材料揉成光滑麵團；油酥材料拌成團，各自靜置 20 分鐘。','水油皮分12份，油酥分12份，水油皮包裹油酥，壓扁捲起，重複兩次製造層次。','糯米粉乾炒至熟，與剁碎糖冬瓜、椰絲混合成餡，搓成球。','酥皮擀圓包入餡料，收口朝下，稍壓扁，表面劃三刀，刷蛋黃液。','180°C 烤 20~25 分鐘至金黃酥脆。']},
+  {id:11,category:'西式甜點',title:'提拉米蘇',en:'Tiramisu',time:'30 分鐘 + 冷藏',difficulty:2,servings:'6~8 人份',desc:'不需要烤箱的義式經典。馬斯卡彭的濃郁、義式濃縮咖啡的苦甘、可可粉的溫柔收尾，每一口都是治癒。',ingredients:[{n:'馬斯卡彭起士',a:'250g'},{n:'蛋黃',a:'3 顆'},{n:'細砂糖',a:'80g'},{n:'鮮奶油',a:'200ml'},{n:'手指餅乾',a:'20 片'},{n:'義式濃縮咖啡',a:'200ml'},{n:'咖啡酒',a:'30ml'},{n:'可可粉',a:'適量'}],steps:['蛋黃與砂糖隔水加熱打至泛白濃稠（70°C），離火持續打至冷卻。','馬斯卡彭攪拌至柔滑，拌入冷卻的蛋黃糊。','鮮奶油打至七分發，分三次拌入起士糊中，輕柔混合。','手指餅乾快速沾取咖啡與咖啡酒混合液，整齊排入容器底層。','鋪一層起士糊，重複一次餅乾層與起士糊層，冷藏至少 4 小時，食用前篩可可粉。']},
+  {id:12,category:'其他',title:'抹茶磅蛋糕',en:'Matcha Pound Cake',time:'75 分鐘',difficulty:2,servings:'1 條',desc:'宇治抹茶的清苦在奶油蛋糕體裡慢慢散開，切面的翠綠色是誠實的好食材才有的顏色。',ingredients:[{n:'無鹽奶油',a:'150g'},{n:'細砂糖',a:'150g'},{n:'全蛋',a:'3 顆'},{n:'低筋麵粉',a:'150g'},{n:'宇治抹茶粉',a:'15g'},{n:'泡打粉',a:'3g'},{n:'鮮奶',a:'30ml'}],steps:['奶油室溫軟化，打發至顏色泛白蓬鬆，分次加入砂糖繼續打。','雞蛋逐顆拌入，每次加入後均勻混合。','麵粉、抹茶粉、泡打粉過篩後分三次拌入，交替加入牛奶。','倒入舖好烘焙紙的磅蛋糕模，表面用刮刀抹出中間微微凹槽。','170°C 烤 50~55 分鐘，插牙籤無沾黏即可出爐，放涼後包保鮮膜靜置隔日切片。']},
+];
+
+/* ─── 照片存放 ─── */
+const photos={}; // id → [dataURL…]
+
+/* ─── SVG 佔位插圖 ─── */
+const CAT_C={
+  '西式甜點':{bg:'#f5e8ec',c1:'#d4889a',c2:'#ebbfc9',c3:'#c87090'},
+  '歐式麵包':{bg:'#eef4ee',c1:'#7a9e7e',c2:'#b8d4ba',c3:'#5a7e5e'},
+  '台式麵包':{bg:'#faf5eb',c1:'#c8a96e',c2:'#e8d4a8',c3:'#a88040'},
+  '中式麵食':{bg:'#f2ede8',c1:'#a09880',c2:'#c8c0a8',c3:'#706850'},
+  '中式糕點':{bg:'#f8ede5',c1:'#c4876a',c2:'#e8b898',c3:'#a06040'},
+  '其他':{bg:'#f0ede8',c1:'#9a9088',c2:'#c8c0b8',c3:'#6a6058'},
+};
+function svgPlaceholder(cat,w,h){
+  const c=CAT_C[cat]||CAT_C['其他'];
+  const shapes={
+    '西式甜點':`<circle cx="${w*.5}" cy="${h*.46}" r="${h*.3}" fill="${c.c2}" opacity=".45"/><rect x="${w*.34}" y="${h*.27}" width="${w*.32}" height="${h*.32}" rx="${h*.16}" fill="${c.c1}" opacity=".7"/><circle cx="${w*.5}" cy="${h*.24}" r="${h*.085}" fill="${c.c3}"/>`,
+    '歐式麵包':`<ellipse cx="${w*.5}" cy="${h*.52}" rx="${w*.36}" ry="${h*.25}" fill="${c.c1}" opacity=".55"/><ellipse cx="${w*.5}" cy="${h*.49}" rx="${w*.3}" ry="${h*.21}" fill="${c.c2}" opacity=".7"/><path d="M${w*.26} ${h*.5} Q${w*.4} ${h*.37} ${w*.5} ${h*.5} Q${w*.6} ${h*.63} ${w*.74} ${h*.5}" stroke="${c.c3}" stroke-width="2.5" fill="none"/>`,
+    '台式麵包':`<rect x="${w*.25}" y="${h*.3}" width="${w*.5}" height="${h*.4}" rx="${h*.2}" fill="${c.c2}" opacity=".65"/><rect x="${w*.28}" y="${h*.33}" width="${w*.44}" height="${h*.35}" rx="${h*.17}" fill="${c.c1}" opacity=".55"/><line x1="${w*.3}" y1="${h*.47}" x2="${w*.7}" y2="${h*.47}" stroke="${c.c3}" stroke-width="1.5" stroke-dasharray="4 5"/>`,
+    '中式麵食':`<path d="M${w*.18} ${h*.6} Q${w*.5} ${h*.32} ${w*.82} ${h*.6}" stroke="${c.c1}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".55"/><path d="M${w*.2} ${h*.7} Q${w*.5} ${h*.42} ${w*.8} ${h*.7}" stroke="${c.c2}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".45"/><path d="M${w*.22} ${h*.8} Q${w*.5} ${h*.52} ${w*.78} ${h*.8}" stroke="${c.c1}" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".35"/>`,
+    '中式糕點':`<rect x="${w*.3}" y="${h*.24}" width="${w*.4}" height="${h*.52}" rx="8" fill="${c.c2}" opacity=".55"/><rect x="${w*.33}" y="${h*.27}" width="${w*.34}" height="${h*.46}" rx="6" fill="${c.c1}" opacity=".45"/><path d="M${w*.42} ${h*.5} Q${w*.5} ${h*.42} ${w*.58} ${h*.5} Q${w*.65} ${h*.58} ${w*.58} ${h*.66} Q${w*.5} ${h*.71} ${w*.42} ${h*.66} Q${w*.35} ${h*.58} ${w*.42} ${h*.5}" fill="${c.c3}" opacity=".5"/>`,
+    '其他':`<rect x="${w*.28}" y="${h*.24}" width="${w*.44}" height="${h*.52}" rx="8" fill="${c.c2}" opacity=".5"/><rect x="${w*.28}" y="${h*.24}" width="${w*.44}" height="${h*.17}" rx="8" fill="${c.c1}" opacity=".6"/><circle cx="${w*.5}" cy="${h*.15}" r="${h*.1}" fill="${c.c2}" opacity=".7"/>`,
+  };
+  return `<svg viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block"><rect width="${w}" height="${h}" fill="${c.bg}"/>${shapes[cat]||shapes['其他']}</svg>`;
+}
+
+/* ─── CARD ─── */
+let curFilter='全部', curSearch='';
+
+function cardCover(r){
+  const ps=photos[r.id]||[];
+  if(ps.length){
+    return `<img src="${ps[0]}" alt="${r.title}" style="width:100%;height:100%;object-fit:cover;display:block">
+      <span class="card-photo-pill">
+        <svg width="10" height="10" viewBox="0 0 20 16" fill="white"><rect x="1" y="4" width="18" height="11" rx="2"/><path d="M7 4V2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><circle cx="10" cy="10" r="2.5" fill="#1a1614"/></svg>
+        ${ps.length} 張
+      </span>`;
+  }
+  return svgPlaceholder(r.category,320,240);
+}
+
+function renderCards(list){
+  const grid=document.getElementById('recipeGrid');
+  const empty=document.getElementById('emptyState');
+  document.getElementById('sectionCount').textContent=`共 ${list.length} 道`;
+  grid.innerHTML='';
+  if(!list.length){empty.classList.add('show');return}
+  empty.classList.remove('show');
+  list.forEach((r,i)=>{
+    const cat=CATS[r.category]||CATS['其他'];
+    const diff=[1,2,3,4,5].map(n=>`<span class="diff-dot${n<=r.difficulty?' filled':''}"></span>`).join('');
+    const card=document.createElement('div');
+    card.className='recipe-card';
+    card.style.animationDelay=(i*0.06)+'s';
+    card.innerHTML=`
+      <div class="card-cover" id="cc${r.id}">${cardCover(r)}</div>
+      <span class="card-badge badge-${cat.badge}" style="position:absolute;top:0.7rem;left:0.7rem;z-index:2">${r.category}</span>
+      <div class="card-body">
+        <div class="card-category"><span class="cat-dot" style="background:${cat.dot}"></span>${r.en}</div>
+        <h3 class="card-title">${r.title}</h3>
+        <p class="card-desc">${r.desc}</p>
+        <div class="card-meta">
+          <span class="card-time">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+            ${r.time}
+          </span>
+          <span class="card-difficulty">${diff}</span>
+        </div>
+      </div>`;
+    card.onclick=()=>openModal(r);
+    grid.appendChild(card);
+  });
+}
+
+function setFilter(cat,btn){
+  curFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sectionTitle').textContent=cat==='全部'?'全部食譜':cat;
+  applyFilter();
+}
+function filterRecipes(){curSearch=document.getElementById('searchInput').value.toLowerCase();applyFilter()}
+function applyFilter(){
+  let list=recipes;
+  if(curFilter!=='全部')list=list.filter(r=>r.category===curFilter);
+  if(curSearch)list=list.filter(r=>r.title.includes(curSearch)||r.en.toLowerCase().includes(curSearch)||r.category.includes(curSearch)||r.desc.includes(curSearch));
+  renderCards(list);
+}
+
+/* ─── CAROUSEL STATE ─── */
+let activeRecipe=null, carIdx=0;
+
+function buildCarousel(){
+  const r=activeRecipe;
+  const ps=photos[r.id]||[];
+  const track=document.getElementById('photoTrack');
+  const thumbRow=document.getElementById('thumbRow');
+  const counter=document.getElementById('carCounter');
+  const prev=document.getElementById('carPrev');
+  const next=document.getElementById('carNext');
+  const count=document.getElementById('uploadCount');
+  const btnDel=document.getElementById('btnDel');
+  const btnAdd=document.getElementById('btnAdd');
+
+  if(ps.length===0){
+    track.innerHTML=`<div class="photo-slide"><div class="photo-placeholder">${svgPlaceholder(r.category,800,450)}</div></div>`;
+    thumbRow.innerHTML=`<span class="thumb-empty-hint">尚無照片，請點擊右側「新增照片」上傳</span>`;
+    counter.style.display='none';
+    prev.classList.add('hide'); next.classList.add('hide');
+    btnDel.style.display='none';
+  } else {
+    track.innerHTML=ps.map((src,i)=>`<div class="photo-slide"><img src="${src}" alt="成品照片 ${i+1}" onclick="openLb(${i})"></div>`).join('');
+    counter.style.display='block';
+    thumbRow.innerHTML=ps.map((src,i)=>`<div class="thumb-item${i===carIdx?' on':''}" id="th${i}" onclick="goSlide(${i})"><img src="${src}" alt="縮圖 ${i+1}"></div>`).join('');
+    syncCarousel();
+    btnDel.style.display='';
+  }
+
+  count.textContent=ps.length>0?`${ps.length} / 6`:' ';
+  btnAdd.style.display=ps.length>=6?'none':'';
+  track.style.transform=`translateX(-${carIdx*100}%)`;
+}
+
+function syncCarousel(){
+  const ps=photos[activeRecipe.id]||[];
+  const track=document.getElementById('photoTrack');
+  const prev=document.getElementById('carPrev');
+  const next=document.getElementById('carNext');
+  const counter=document.getElementById('carCounter');
+  track.style.transform=`translateX(-${carIdx*100}%)`;
+  counter.textContent=`${carIdx+1} / ${ps.length}`;
+  prev.classList.toggle('hide',carIdx===0);
+  next.classList.toggle('hide',carIdx>=ps.length-1);
+  document.querySelectorAll('.thumb-item').forEach((t,i)=>t.classList.toggle('on',i===carIdx));
+}
+
+function carMove(d){
+  const ps=photos[activeRecipe.id]||[];
+  carIdx=Math.max(0,Math.min(ps.length-1,carIdx+d));
+  syncCarousel();
+}
+function goSlide(i){carIdx=i;syncCarousel()}
+
+/* touch swipe */
+let tx=0;
+document.getElementById('photoTrack').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+document.getElementById('photoTrack').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)carMove(d<0?1:-1)});
+
+/* ─── UPLOAD ─── */
+function onFileChange(e){
+  const r=activeRecipe;
+  if(!photos[r.id])photos[r.id]=[];
+  const arr=photos[r.id];
+  const slots=6-arr.length;
+  const files=Array.from(e.target.files).slice(0,slots);
+  let done=0;
+  files.forEach(f=>{
+    const rd=new FileReader();
+    rd.onload=ev=>{
+      arr.push(ev.target.result);
+      done++;
+      if(done===files.length){
+        carIdx=Math.max(0,arr.length-files.length);
+        buildCarousel();
+        refreshCardCover(r.id);
+      }
+    };
+    rd.readAsDataURL(f);
+  });
+  e.target.value='';
+}
+
+function delPhoto(){
+  const r=activeRecipe;
+  const arr=photos[r.id]||[];
+  if(!arr.length)return;
+  arr.splice(carIdx,1);
+  carIdx=Math.max(0,Math.min(arr.length-1,carIdx));
+  buildCarousel();
+  refreshCardCover(r.id);
+}
+
+function refreshCardCover(id){
+  const r=recipes.find(x=>x.id===id);
+  const el=document.getElementById('cc'+id);
+  if(el)el.innerHTML=cardCover(r);
+}
+
+/* ─── MODAL ─── */
+function openModal(r){
+  activeRecipe=r; carIdx=0;
+  const cat=CATS[r.category]||CATS['其他'];
+  document.getElementById('mCat').innerHTML=`<span class="cat-dot" style="background:${cat.dot}"></span> ${r.category} &nbsp;/&nbsp; ${r.en}`;
+  document.getElementById('mTitle').textContent=r.title;
+  document.getElementById('mMeta').innerHTML=`<span class="modal-meta-item">⏱ ${r.time}</span><span class="modal-meta-item">🍽 ${r.servings}</span><span class="modal-meta-item">難度 ${'★'.repeat(r.difficulty)}${'☆'.repeat(5-r.difficulty)}</span>`;
+  document.getElementById('mDesc').textContent=r.desc;
+  document.getElementById('mIng').innerHTML=r.ingredients.map(x=>`<div class="ing-row"><span>${x.n}</span><span>${x.a}</span></div>`).join('');
+  document.getElementById('mSteps').innerHTML=r.steps.map((s,i)=>`<li class="step-item"><span class="step-num">${String(i+1).padStart(2,'0')}</span><span class="step-text">${s}</span></li>`).join('');
+  buildCarousel();
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('modal').scrollTop=0;
+}
+
+function onOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow=''}
+
+/* ─── LIGHTBOX ─── */
+let lbIdx=0;
+function openLb(i){
+  const ps=photos[activeRecipe.id]||[];
+  lbIdx=i;
+  syncLb();
+  document.getElementById('lightbox').classList.add('open');
+}
+function syncLb(){
+  const ps=photos[activeRecipe.id]||[];
+  document.getElementById('lbImg').src=ps[lbIdx];
+  document.getElementById('lbCounter').textContent=`${lbIdx+1} / ${ps.length}`;
+  document.getElementById('lbPrev').classList.toggle('hide',lbIdx===0);
+  document.getElementById('lbNext').classList.toggle('hide',lbIdx>=ps.length-1);
+}
+function lbMove(d){const ps=photos[activeRecipe.id]||[];lbIdx=Math.max(0,Math.min(ps.length-1,lbIdx+d));syncLb()}
+function closeLb(){document.getElementById('lightbox').classList.remove('open')}
+function onLbClick(e){if(e.target===document.getElementById('lightbox'))closeLb()}
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lightbox').classList.contains('open')){
+    if(e.key==='ArrowLeft')lbMove(-1);
+    else if(e.key==='ArrowRight')lbMove(1);
+    else if(e.key==='Escape')closeLb();
+    return;
+  }
+  if(document.getElementById('modalOverlay').classList.contains('open')){
+    if(e.key==='ArrowLeft')carMove(-1);
+    else if(e.key==='ArrowRight')carMove(1);
+    else if(e.key==='Escape')closeModal();
+  }
+});
+
+/* ─── INIT ─── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderCards(recipes);
+  document.getElementById('totalCount').textContent=recipes.length;
+});
+</script>
+</body>
+</html>
